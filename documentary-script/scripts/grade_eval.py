@@ -125,6 +125,18 @@ def main():
                         if len(part.split()) >= 4 and norm(part) not in hay:
                             quotes_ok = False; bad_q.append(part[:60])
         check("quotes", "Every quoted span in the VO appears verbatim in notes.md or facts.md", quotes_ok, "all verbatim" if quotes_ok else f"not found: {'; '.join(bad_q[:3])}")
+        title = meta.get("title", "")
+        names_l = [n.strip().lower() for n in meta.get("names", "").split(",") if n.strip()]
+        check("title", "The title names a subject, is 70 characters or fewer and carries at most 2 numbers",
+              bool(title) and (not names_l or any(n in title.lower() for n in names_l)) and len(title) <= 70 and len(re.findall(r"\d[\d,\.]*", title)) <= 2,
+              f"{title[:60]!r} ({len(title)} chars)")
+        pk = (P / "packaging.md").read_text(encoding="utf-8") if (P / "packaging.md").exists() else ""
+        n_titles = len(re.findall(r"^\s*\d+\.\s+\S", pk.split("## Thumbnails")[0], re.M)) if "## Thumbnails" in pk else 0
+        n_thumbs = len(re.findall(r"^\s*\d+\.\s+\S", pk.split("## Thumbnails")[1].split("## Promise")[0]), re.M) if "## Thumbnails" in pk and "## Promise" in pk else 0
+        check("packaging", "packaging.md exists with at least 5 scored titles, 3 thumbnail concepts and a promise", n_titles >= 5 and n_thumbs >= 3 and len(re.search(r"## Promise\s*(.*)", pk, re.S).group(1).strip()) > 20 if "## Promise" in pk else False, f"{n_titles} titles, {n_thumbs} thumbnails, {'a' if '## Promise' in pk else 'no'} promise")
+        promise = meta.get("promise", "")
+        hit = L.content_words(" ".join(beats[0]["vo_lines"]), meta.get("language", "en").lower()) & L.content_words(promise, meta.get("language", "en").lower()) if promise else set()
+        check("hook", "Beat 1 shares at least 2 content words with the promise", len(hit) >= 2, f"shared: {', '.join(sorted(hit)[:5]) or 'none'}")
         plan_issues = run_lint(script, P / "research" / "facts.md", plan=True).get("issues", [])
         check("lint_plan", "lint --plan reports no WARN or FAIL", not plan_issues, "; ".join(i["message"][:80] for i in plan_issues[:3]) or "clean")
         full = run_lint(script, P / "research" / "facts.md").get("issues", [])

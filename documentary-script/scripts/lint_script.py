@@ -289,6 +289,22 @@ def main():
             say("WARN", f"payoff '{q.strip()[:40]}' has no planned beat (Bnn)")
         elif m.group(1) not in ids:
             say("WARN", f"payoff '{q.strip()[:40]}' planned at unknown beat {m.group(1)}")
+    # packaging: the title names the subject and a turn; thumbnail and promise exist before drafting
+    title = meta.get("title", "")
+    if title:
+        names_l = [n.strip().lower() for n in meta.get("names", "").split(",") if n.strip()]
+        if names_l and not any(n in title.lower() for n in names_l):
+            say("WARN", "title names no subject from `names:`; name the brand, person, place or thing people recognize")
+        if len(title) > 70:
+            say("WARN", f"title is {len(title)} characters; keep 30 to 60 so the key words are not cut")
+        n_title = len(re.findall(r"\d[\d,\.]*", title))
+        if n_title > 2:
+            say("WARN", f"title carries {n_title} numbers; at most 2, the title says what and withholds how")
+        if not re.search(r"secret|untold|truth|dark|disturbing|insane|crazy|illegal|collaps|robbed|scammed|fraud|betray|first |most |ever|world|how |why |what ", title, re.I):
+            say("INFO", "title has no curiosity, contrast or question word; a plain label gets fewer clicks")
+    for k in ("thumbnail", "promise"):
+        if not meta.get(k):
+            say("WARN", f"frontmatter misses `{k}` (chosen in packaging.md)")
     st = meta.get("structure", "")
     if st:
         for act in ("cold_open", "act1", "act2", "act3"):
@@ -446,6 +462,11 @@ def main():
     conn = {c: low.count(c) for c in prof.get("connectors", []) if low.count(c)}
     per100 = sum(conn.values()) / max(1, len(all_sents)) * 100
     (say("PASS", f"connective chains {per100:.1f} per 100 sentences") if per100 <= 15 else say("WARN", f"{per100:.1f} chain connectives per 100 sentences ({conn}); replace 'then' with cause"))
+    promise = meta.get("promise", "")
+    if promise:
+        hit = content_words(beats[0]["vo_lines"] and " ".join(beats[0]["vo_lines"]), lang) & content_words(promise, lang)
+        (say("PASS", f"beat 1 cashes the promise: shares {len(hit)} content words ({', '.join(sorted(hit)[:4])})") if len(hit) >= 2
+         else say("WARN", "beat 1 does not cash the promise: fewer than 2 content words shared with `promise:`; open on the moment the title implies"))
     shared = sorted(content_words(" ".join(beats[0]["vo_lines"]), lang) & content_words(" ".join(beats[-1]["vo_lines"]), lang))
     (say("PASS", f"callback shares {len(shared)} content words with the cold open ({', '.join(shared[:5])})") if shared else say("WARN", "no callback: last beat shares no content word with the cold open"))
 

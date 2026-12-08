@@ -1,6 +1,6 @@
 # Project files and formats
 
-Contents: brief.md, research/sources.md, research/facts.md, research/notes.md, research/timeline.md, research/open-questions.md, script.md (plan and film), audit/, revision-log.md.
+Contents: brief.md, research/sources.md, research/facts.md, research/notes.md, research/timeline.md, research/open-questions.md, packaging.md, script.md (plan and film), audit/, revision-log.md.
 
 One directory per film. Ids are stable across files: `S01..` sources, `F001..` facts (F900 and up for rows added while drafting), `Q1..` quotes, `T1..` twist candidates, `A1..` affection details, `B01..` beats.
 
@@ -38,13 +38,19 @@ Copy `assets/notes.template.md`. Four sections: Quotes (`Q1 | who | verbatim tex
 
 `Q1 | question | what the sources say | action` with action = hedge on screen, ask the reviewer, or drop.
 
+## `packaging.md`
+
+Copy `assets/packaging.template.md`. Six parts: the competition scan (five biggest videos, their angle, the gap), the audience, five title candidates scored with the checklist in `references/packaging.md`, three thumbnail concepts (subject, metaphor, text, palette), the promise in one sentence with the beat that cashes it, the emotion target with the viewer's "so what", and the measurement plan after upload. The chosen title, thumbnail and promise go into the script's frontmatter.
+
 ## `script.md`
 
 The plan and the film in one file. Skeleton in `assets/script.template.md`. Two frontmatter examples, one for a subject that is a person and one for a subject that is a question; the beat metadata is the same for every genre.
 
 ```
 ---
-title: The Proof Was Real
+title: Ponzi: The Financial Idiot Who Scammed the World
+thumbnail: Ponzi's 1920 mug shot, small and smiling, under a black banner reading "SCAMMED THE WORLD"; gold and black
+promise: by the end of the first minute you will have watched a crowd beg a smiling man to take its money and asked where the money comes from
 genre: rise and fall
 drive: character
 language: en

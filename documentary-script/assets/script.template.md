@@ -1,5 +1,7 @@
 ---
-title: (film title)
+title: (the chosen title from packaging.md: subject plus turn, 30 to 60 characters)
+thumbnail: (subject, metaphor of the turn, text of at most 3 words, palette)
+promise: (one sentence: what the viewer will understand or feel by the end of the first minute; beat 1 cashes it)
 language: en
 target_minutes: 14
 wpm: 150

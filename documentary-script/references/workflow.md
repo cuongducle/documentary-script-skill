@@ -1,6 +1,6 @@
 # Workflow: one session, few turns, work batched
 
-Contents: Step 0 read and brief, Step 1 research, Step 2 plan, Step 3 voice-over, Step 4 handoff, Step 5 fix, When something goes wrong.
+Contents: Step 0 read and brief, Step 1 research, Step 2 packaging, Step 3 plan, Step 4 voice-over, Step 5 handoff, Step 6 fix, When something goes wrong.
 
 Settings: inherit the caller's model and thinking level. Budget for a 14-minute film: 24 research tool calls, about 18 turns in total, one draft, one lint pass, one fix pass, one confirming lint. Run the lint; do not read the scripts' source. Do not audit your own script inside this session: the audit is a separate short session in a fresh context (`references/audits.md`).
 
@@ -8,7 +8,7 @@ Settings: inherit the caller's model and thinking level. Budget for a 14-minute 
 
 ## Step 0: read and brief (1 turn)
 
-Read `SKILL.md`, this file, your row of `references/genres.md` and only your language's row in `references/languages.md`; read `references/format.md` before your first file. Intake as `SKILL.md` says: a complete task file is answered, an incomplete interactive request gets at most 3 questions with defaults. Write `brief.md` (copy `assets/brief.template.md`): question, why_care, audience, language, length, format, visual_budget, constraints, reviewer with a one-line reason, sources, assumptions. Choose the genre and drive now, since they decide what to hunt for while researching.
+Read `SKILL.md`, this file, your row of `references/genres.md` and only your language's row in `references/languages.md`; read `references/format.md` before your first file and `references/packaging.md` at Step 2. Intake as `SKILL.md` says: a complete task file is answered, an incomplete interactive request gets at most 3 questions with defaults. Write `brief.md` (copy `assets/brief.template.md`): question, why_care, audience, language, length, format, visual_budget, constraints, reviewer with a one-line reason, sources, assumptions. Choose the genre and drive now, since they decide what to hunt for while researching.
 
 ## Step 1: research (at most 6 turns, 24 tool calls)
 
@@ -26,9 +26,15 @@ Decide what is true, contested and unknown. Do not plan the film yet.
 
 Never copy page text into the files. Claims, quotes, notes only.
 
-## Step 2: the plan (2 to 3 turns)
+## Step 2: packaging (1 to 2 turns)
 
-Write the frontmatter and every beat's metadata in `script.md` exactly as in `assets/script.template.md`, then run `lint_script.py script.md --plan --facts research/facts.md` and fix what it lists. The plan is the film; everything after it is execution. `references/format.md` has the formats and two worked examples, one for a subject that is a person and one for a subject that is a question.
+Title, thumbnail and the first thirty seconds are one promise (`references/packaging.md`); decide them before the plan, because beat 1 has to cash the promise. Write `packaging.md` from `assets/packaging.template.md`: the competition scan (two searches: the five biggest videos on the subject and the gap), the audience, five title candidates scored with the checklist, three thumbnail concepts, the promise in one sentence, the emotion target with the viewer's "so what", and the measurement plan after upload. In an interactive session show the two best titles and the best thumbnail and let the user choose; in a non-interactive session choose by score and record the choice under `assumptions:` in `brief.md`.
+
+Done when: a title names the subject and a turn, is 30 to 60 characters with at most two numbers, and every claim in it has a ledger row; the thumbnail is one recognizable subject with a metaphor of the turn; the promise names what beat 1 shows; the emotion target is awe, anger or anxiety, or a reason is given for another.
+
+## Step 3: the plan (2 to 3 turns)
+
+Write the frontmatter and every beat's metadata in `script.md` exactly as in `assets/script.template.md`, then run `lint_script.py script.md --plan --facts research/facts.md` and fix what it lists. The plan is the film; everything after it is execution. The chosen `title:`, `thumbnail:` and `promise:` from `packaging.md` go into the frontmatter; beat 1's reveal is the moment the promise names, and its emotion line starts with the emotion target. One beat in act one carries the viewer's "so what". `references/format.md` has the formats and two worked examples, one for a subject that is a person and one for a subject that is a question.
 
 **Genre and drive** (frontmatter `genre:` and `drive:`): one row of `references/genres.md`. The subject may be a person, a company, a question, an event, a system, a place or an idea.
 
@@ -47,7 +53,7 @@ Write the frontmatter and every beat's metadata in `script.md` exactly as in `as
 - One interiority beat per act (`interiority: yes`): a person the subject touches, from inside, through their own documented words (a Q id) or a documented physical detail. One care beat in act one (`affection: yes`): something that makes the viewer care.
 - Two or three honesty moments. A visual anchor per beat. The last beat calls back the cold open image or line.
 
-## Step 3: the voice-over (3 turns to write, 3 to pass the lint)
+## Step 4: the voice-over (3 turns to write, 3 to pass the lint)
 
 Write the VO and the `VISUAL:`, `TEXT:`, `AUDIO:` cues in three chunks of four or five beats, each chunk one edit.
 - For the ear: average 10 to 18 words a sentence, none over 25 (22 German, 30 Vietnamese tokens, 45 Japanese characters); reading level around grade 5 to 8 for English. Mix short punches with longer builds.
@@ -63,11 +69,11 @@ python3 <skill>/scripts/lint_script.py script.md --facts research/facts.md --jso
 python3 <skill>/scripts/lint_script.py script.md --print-vo 2   # first beats, to time with TTS
 ```
 
-## Step 4: handoff (1 turn)
+## Step 5: handoff (1 turn)
 
-`handoff.md` under 120 lines: VO only, one paragraph per beat; sources with links; contested claims and the exact hedge used; three questions for the expert reviewer; risks (living persons, companies, archival rights, platform policy). The shot list lives in `script.md`. Append one line per pass to `revision-log.md`. Print a summary of 8 lines: beats, estimated minutes, lint result, accepted WARNs, the three things an expert should check first.
+`handoff.md` under 120 lines: the chosen title, thumbnail and promise; VO only, one paragraph per beat; sources with links; contested claims and the exact hedge used; three questions for the expert reviewer; risks (living persons, companies, archival rights, platform policy); the measurement plan from `packaging.md`. The shot list lives in `script.md`. Append one line per pass to `revision-log.md`. Print a summary of 8 lines: beats, estimated minutes, lint result, accepted WARNs, the three things an expert should check first.
 
-## Step 5: fix, only when the caller has findings (a short follow-up session)
+## Step 6: fix, only when the caller has findings (a short follow-up session)
 
 The caller reads `script.md` against `research/facts.md` and writes `audit/FINDINGS.md` (`number | beat | finding | suggested fix`). A follow-up session reads `script.md`, `research/facts.md` and that file, fixes in order of severity (wrong facts, then claims stronger than the ledger, then structure, then ear), lowers claims to what the source says or adds the hedge ("by his own account", "the story goes", "no one knows"), never adds a fact that is not in the ledger, runs the lint, and appends to `revision-log.md`. Done when every numbered finding is closed or declined with a reason. Do not re-audit.
 
@@ -83,4 +89,6 @@ The caller reads `script.md` against `research/facts.md` and writes `audit/FINDI
 | The session lost its way late in the run | too much in one context: research, plan, draft and self-review together | keep the audit in its own short session (`references/audits.md`); write each file once |
 | Quotes in the VO differ from `notes.md` | the quote was paraphrased from memory | copy the exact words; a paraphrase is written without quotation marks |
 | The film reads as a lecture | beats inform in chronology and never withhold | choose the discourse structure per act again (`references/genres.md`) and rewrite the withhold lines before the VO |
+| The title is an abstraction or names nobody | the script was planned before the packaging | write `packaging.md` (`references/packaging.md`): subject plus turn, then let beat 1 cash the promise |
+| Beat 1 does not show what the title implies | the cold open was written for the film, not the promise | rewrite beat 1 as the moment the promise names; keep the scene, move context later |
 | The agent cannot run Python | no shell | the caller runs the lint and pastes `audit/report.txt` back into the session |

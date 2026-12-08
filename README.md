@@ -4,7 +4,7 @@ An Agent Skill that researches, plans, writes and fact-checks a narrated documen
 
 ## What it does
 
-One non-interactive session, about 18 model turns: a brief with a bounded intake (at most 3 questions, each with a default), research into a graded ledger with sources (primary records first), a plan written as the script's frontmatter and beat metadata (genre, drive, discourse structure, declared valence with two or more reversals, payoffs with the beat that reveals each), the voice-over in three chunks, a free local lint, and a handoff for TTS and the expert reviewer. Every factual line carries a `[Fxxx]` tag that must exist in the ledger. The lint is the only gate inside the session; an optional audit session in a fresh context (payoffs against the plan, claims against the ledger) reviews the script before the expert.
+One non-interactive session, about 20 model turns: a brief with a bounded intake (at most 3 questions, each with a default), research into a graded ledger with sources (primary records first), packaging (a competition scan, five scored titles, three thumbnail concepts, the promise of the first minute and the emotion target, with the evidence for each rule), a plan written as the script's frontmatter and beat metadata (genre, drive, discourse structure, declared valence with two or more reversals, payoffs with the beat that reveals each), the voice-over in three chunks, a free local lint, and a handoff for TTS and the expert reviewer. Every factual line carries a `[Fxxx]` tag that must exist in the ledger. The lint is the only gate inside the session; an optional audit session in a fresh context (payoffs against the plan, claims against the ledger) reviews the script before the expert.
 
 ## Install
 
@@ -31,10 +31,10 @@ python3 <skills directory>/documentary-script/scripts/grade_eval.py . --transcri
 ```
 documentary-script/
 ├── SKILL.md                 one page: intake, workflow, session checklist, commands, resources, terms
-├── references/              workflow, formats, genres (8), agents and endpoints, languages, craft (the why), audits
-├── assets/                  TASK, brief, notes and script templates
+├── references/              workflow, formats, genres (8), packaging (reach evidence and checklists), agents, languages, craft (the why), audits
+├── assets/                  TASK, brief, notes, packaging and script templates
 ├── scripts/                 lint_script.py (local gate: structure, ear, tags, figures against the ledger), grade_eval.py
-└── evals/                   evals.json (4 scenarios, 15 assertions), trigger_queries.json, method and pass conditions
+└── evals/                   evals.json (4 scenarios, 18 assertions), trigger_queries.json, method and pass conditions
 ```
 
 ## License
