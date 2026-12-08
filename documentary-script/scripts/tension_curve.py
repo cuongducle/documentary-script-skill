@@ -8,15 +8,15 @@ of payoffs not yet guessable. A control run with no narration measures the prior
 high for famous subjects. A film that resolves too early shows a curve that drops toward the floor long
 before the end.
 
-Standard library only. Needs an OpenAI-compatible chat endpoint.
+Standard library only. Needs any chat endpoint that speaks the OpenAI-compatible chat/completions format.
 
 usage (optional audit, caller only; references/audits.md):
-  tension_curve.py --script script.md [--samples 20] [--model glm-5.4] [--out audit/payoff.json] [--guess]
+  tension_curve.py --script script.md [--samples 20] [--model MODEL] [--out audit/payoff.json] [--guess]
   tension_curve.py --text narration.txt --payoffs payoffs.txt [--points 10]
   payoffs.txt lines:  question | gold answer
 
-Providers: any OpenAI-compatible endpoint via DS_API_BASE, DS_API_KEY, DS_MODEL; or zai (key from $ZAI_API_KEY or
-`pi auth print-api-key --provider zai`), openai ($OPENAI_API_KEY), ollama (local), or --base-url with --api-key-env.
+Endpoint: DS_API_BASE (full chat/completions URL), DS_API_KEY, DS_MODEL; or --base-url with --api-key-env and --model.
+DS_EXTRA_BODY (JSON) is merged into every request for vendor-specific switches such as enabling reasoning.
 """
 import argparse
 import concurrent.futures as cf
@@ -30,8 +30,6 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-ZAI_BASE = "https://api.z.ai/api/coding/paas/v4/chat/completions"
-ZAI_MODELS = {"glm-5.3-flash", "glm-5-flash", "glm-4.5-flash", "glm-5.3", "glm-5.4", "glm-5.2", "glm-5-turbo"}
 
 PREDICT_SYSTEM = (
     "You predict how a documentary will end. You get the narration up to a point and a numbered list of questions "
@@ -48,32 +46,28 @@ JUDGE_SYSTEM = (
 
 
 def resolve_provider(a):
-    """Any OpenAI-compatible chat endpoint. Precedence: explicit flags, then DS_API_BASE / DS_API_KEY / DS_MODEL,
-    then ZAI_API_KEY (Z.AI coding endpoint, key also via `pi auth` when pi is installed), then OPENAI_API_KEY, then a local Ollama."""
+    """Any chat endpoint that speaks the OpenAI-compatible `chat/completions` wire format. Precedence: explicit flags
+    (--base-url, --api-key-env, --model), then the environment variables DS_API_BASE, DS_API_KEY, DS_MODEL. DS_EXTRA_BODY
+    is a JSON object merged into every request body, for vendor-specific switches such as turning reasoning on."""
     import os
-    base_env, key_env, model_env = os.environ.get("DS_API_BASE", ""), os.environ.get("DS_API_KEY", ""), os.environ.get("DS_MODEL", "")
-    if a.base_url:
-        return dict(base=a.base_url, key=os.environ.get(a.api_key_env or "OPENAI_API_KEY", ""), model=a.model or model_env or "gpt-4o-mini", zai=False)
-    if a.provider == "zai" and not base_env:
-        key = os.environ.get("ZAI_API_KEY", "")
-        if not key:
-            try:
-                import subprocess
-                key = subprocess.run(["pi", "auth", "print-api-key", "--provider", "zai"], capture_output=True, text=True, timeout=30).stdout.strip()
-            except Exception:
-                key = ""
-        return dict(base=ZAI_BASE, key=key, model=a.model or model_env or "glm-5.4", zai=True)
-    if a.provider == "openai":
-        return dict(base="https://api.openai.com/v1/chat/completions", key=os.environ.get("OPENAI_API_KEY", ""), model=a.model or model_env or "gpt-4o-mini", zai=False)
-    if a.provider == "ollama":
-        return dict(base="http://localhost:11434/v1/chat/completions", key="ollama", model=a.model or model_env or "qwen2.5:7b", zai=False)
-    return dict(base=base_env, key=key_env, model=a.model or model_env or "gpt-4o-mini", zai=False)
+    base = a.base_url or os.environ.get("DS_API_BASE", "")
+    key = os.environ.get(a.api_key_env, "") if (a.base_url and a.api_key_env) else os.environ.get("DS_API_KEY", "")
+    model = a.model or os.environ.get("DS_MODEL", "")
+    extra = {}
+    if os.environ.get("DS_EXTRA_BODY"):
+        try:
+            extra = json.loads(os.environ["DS_EXTRA_BODY"])
+        except Exception:
+            raise SystemExit("DS_EXTRA_BODY must be a JSON object, for example '{\"thinking\": {\"type\": \"enabled\"}}'")
+    if not (base and key and model):
+        raise SystemExit("no endpoint configured. Set DS_API_BASE, DS_API_KEY and DS_MODEL (the full chat/completions URL, a key, a model name), "
+                         "or pass --base-url, --api-key-env and --model. Reasoning judges need a model that reasons; switch it on with DS_EXTRA_BODY if the vendor requires it.")
+    return dict(base=base, key=key, model=model, extra=extra)
 
 
-def chat(cfg, messages, temperature, max_tokens, retries=9, think=False):
+def chat(cfg, messages, temperature, max_tokens, retries=9, think=True):
     body = dict(model=cfg["model"], messages=messages, temperature=temperature, max_tokens=max_tokens)
-    if cfg["zai"]:
-        body["thinking"] = {"type": "enabled" if think else "disabled"}
+    body.update(cfg.get("extra", {}))
     req = urllib.request.Request(cfg["base"], data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "Authorization": f"Bearer {cfg['key']}"})
     delay = 2
     for attempt in range(retries):
@@ -135,7 +129,7 @@ def main():
     ap.add_argument("--points", type=int, default=10, help="positions when using --text")
     ap.add_argument("--samples", type=int, default=20)
     ap.add_argument("--model")
-    ap.add_argument("--provider", default="zai", choices=["zai", "openai", "ollama"])
+
     ap.add_argument("--base-url")
     ap.add_argument("--api-key-env")
     ap.add_argument("--concurrency", type=int, default=4)
@@ -145,8 +139,7 @@ def main():
     a = ap.parse_args()
 
     cfg = resolve_provider(a)
-    if not cfg["key"]:
-        raise SystemExit("no API key. Set ZAI_API_KEY, or run `pi auth login --provider zai`, or use --provider ollama / --base-url.")
+
 
     wpm = 150.0
     if a.script:

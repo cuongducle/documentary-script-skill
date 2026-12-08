@@ -14,8 +14,8 @@ Format follows Anthropic's skill-creator: `evals.json` holds the prompts with ex
 ## Running one evaluation
 
 1. New project directory; paste the prompt as `TASK.md` (add the standard rules from `assets/TASK.template.md`); start a session with the skill; note model, agent, time.
-2. Grade: `python3 <skill>/scripts/grade_eval.py PROJECT --session <session.jsonl>`; it writes `PROJECT/audit/grading.json` and prints PASS, FAIL or SKIP per assertion. `turns` is SKIP without a session log.
-3. Baseline: the same prompt without the skill (a fresh session, no `--skill`), graded the same way. Record both in `RESULTS.md` with time, turns and tokens.
+2. Grade: `python3 <skill>/scripts/grade_eval.py PROJECT --transcript <transcript.jsonl>`; it writes `PROJECT/audit/grading.json` and prints PASS, FAIL or SKIP per assertion. `turns` is SKIP without a transcript (JSON Lines, one message per line with a role field).
+3. Baseline: the same prompt without the skill, graded the same way. Record both, with time, turns and tokens, wherever the owner keeps run logs (outside the skill).
 4. Read the VO aloud and add one line of human judgement; the assertions cannot see whether the film moves anyone.
 
 ## Intake test
@@ -24,9 +24,9 @@ With an underspecified request ("write me a documentary script about insulin pri
 
 ## Triggering test
 
-`trigger_queries.json` holds should-trigger and should-not-trigger requests (near-misses included) for the description. `scripts/trigger_eval.py --eval-set evals/trigger_queries.json --iterations 3` runs the optimization loop with pi in place of Anthropic's `claude -p`: a stub skill carrying only the candidate description is advertised in a throwaway pi agent directory, each query runs with the `read` tool only, and the skill counts as triggered when the model's first action is to read the stub. Runs that die on a rate limit are retried, never counted as decisions. Measure at the thinking level the owner actually uses; `medium` is the default here because `high` makes each decision take minutes.
+`trigger_queries.json` holds should-trigger and should-not-trigger requests, near-misses included, for the description. Method: advertise a stub skill whose only content is the candidate description, next to whatever other skills the agent normally sees; run each raw query in a session that has nothing but a file-read tool; the skill counts as triggered when the model's first action is to read the stub, and as not triggered when it answers without reading anything. A run that ends without a model message is an error and is retried, never counted as a decision. Measure at the thinking level the owner actually uses, with at least two samples per query; scores on 20 queries move by about 0.2 between runs. The harness is agent-specific (it parses one agent's event stream), so it lives outside this skill; `evals/trigger_queries.json` is the portable part.
 
-First run (8 December 2026, glm-5.4, medium): the original description missed "fact check this narration" and "fix the grammar in my narration script" and triggered on nothing else; three loop iterations then a hand merge gave the current description, which triggers on every should-trigger query in the set and still mis-triggers about one time in three on two near-misses that contain the word "documentary" (a 60-second Short, an edit decision list). `evals/trigger_results.json` and `evals/trigger_final.json` hold the numbers.
+Result of the first optimization (December 2026): the original description missed "fact check this narration" and "fix the grammar in my narration script"; three loop iterations and a hand merge gave the current description, which triggers on every should-trigger query and still mis-triggers about one time in three on two near-misses that contain the word "documentary" (a 60-second Short, an edit decision list). A narration script for an audio-only documentary counts as in scope.
 
 ## Baseline
 

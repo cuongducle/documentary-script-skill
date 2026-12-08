@@ -2,7 +2,7 @@
 
 Two API audits exist for comparing versions, checking a plan in doubt, or researching what distinguishes a good script. They are not part of the default pipeline: across three test runs they changed the script in one place (an ending that had not been stated), cost 10 to 25 minutes each, and share the session's API quota, which killed a session with 14 rate-limit errors. The lint is the default gate; the expert is the default judge.
 
-Run them only after the write session has ended, one at a time, in the foreground, from the project directory. Both talk to any OpenAI-compatible endpoint (`references/agents.md`: `DS_API_BASE`, `DS_API_KEY`, `DS_MODEL`, or Z.AI via `ZAI_API_KEY` / `pi auth`), use a reasoning-capable model (judges without reasoning mark absent facts as present), `--concurrency 4` to stay under the rate limit, and about 100 to 150 calls each.
+Run them only after the write session has ended, one at a time, in the foreground, from the project directory. Both talk to any chat endpoint that speaks the OpenAI-compatible chat/completions format, configured with `DS_API_BASE`, `DS_API_KEY` and `DS_MODEL` (or `--base-url`, `--api-key-env`, `--model`; `references/agents.md`). Use a model that reasons: judges without reasoning mark absent facts as present. `--concurrency 4` keeps most rate limits happy; each audit makes about 100 to 150 calls.
 
 ```bash
 python3 <skill>/scripts/tension_curve.py --script script.md --samples 20 --out audit/payoff.json

@@ -7,7 +7,7 @@ or CONTRADICTED. FActScore is the share of supported sentences. Judges must reas
 reasoning marks missing facts as present.
 
 usage: fact_audit.py SCRIPT.md --facts research/facts.md [--json OUT] [--concurrency 4] [--repeat 2]
-       [--model glm-5.4] [--provider zai|openai|ollama]
+       [--model MODEL] [--base-url URL] [--api-key-env NAME]
 Optional audit, run by the caller after the write session (references/audits.md).
 
 Fact ids come from the beat's `facts:` metadata line (ids must exist in the ledger). Sentences whose beat
@@ -67,13 +67,11 @@ def main():
     ap.add_argument("--concurrency", type=int, default=4)
     ap.add_argument("--repeat", type=int, default=2, help="judgments per sentence; majority verdict (1 disables)")
     ap.add_argument("--model")
-    ap.add_argument("--provider", default="zai", choices=["zai", "openai", "ollama"])
+
     ap.add_argument("--base-url")
     ap.add_argument("--api-key-env")
     a = ap.parse_args()
     cfg = T.resolve_provider(a)
-    if not cfg["key"]:
-        raise SystemExit("no API key for the judge (see tension_curve.py header)")
 
     meta, beats = L.parse(a.script)
     lang = meta.get("language", "en").lower()

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Grade a finished documentary-script project against the skill's evals (Anthropic skill-creator format:
+"""Grade a finished documentary-script project against the skill's evals (expectations with text, passed, evidence;
 expectations with text, passed, evidence; summary with pass_rate; eval_feedback with suggestions).
 
 Deterministic wherever possible; subjective qualities (does the film move anyone) stay with the human reader.
 
-usage: grade_eval.py PROJECT_DIR [--session session.jsonl ...] [--max-turns 18] [--json OUT]
+usage: grade_eval.py PROJECT_DIR [--transcript transcript.jsonl ...] [--max-turns 18] [--json OUT]
 Writes PROJECT_DIR/audit/grading.json unless --json says otherwise.
 
 Constants and why: 10 sources with 2 primary or official (research done-when), 3 quotes and 1 twist and 1 care
@@ -71,7 +71,7 @@ def L_parse_table(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("project")
-    ap.add_argument("--session", nargs="*", default=[], help="pi session .jsonl files of the writing session(s), to count turns")
+    ap.add_argument("--transcript", "--session", dest="session", nargs="*", default=[], help="transcript files of the writing session(s) in JSON Lines, one message per line with a role field; used to count model turns")
     ap.add_argument("--max-turns", type=int, default=18)
     ap.add_argument("--json")
     a = ap.parse_args()
