@@ -3,7 +3,7 @@ name: documentary-script
 description: "Writes and fact-checks non-fiction narration scripts for long-form video (roughly 5 to 30 minutes), in any language: YouTube documentaries, video essays, faceless-channel episodes, explainers, true-crime or history narrations, 'the story of' a company or person, or an article, paper or topic turned into a script. Not for fiction or screenplays, Shorts under 3 minutes, editing or cutting footage (even for a documentary), storyboards, camera or gear questions, or talking-head vlogs. Use it whenever the output is a non-fiction spoken narration over video, even if the user says only 'script', 'narration' or 'voiceover' without the word documentary; also to fact-check, critique, revise or lightly edit an existing narration script, even for 'check my narration for errors' or 'fix the grammar in my script'. Trigger phrases: 'documentary script', 'video essay', 'narration script', 'voiceover for a video', 'YouTube script about X', 'rise and fall of', 'turn this article/paper into a video'."
 license: Complete terms in LICENSE.txt
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   requirements: "Python 3.9+ standard library for the scripts; any coding agent that can search the web, read a page, write files and run a shell command"
 ---
 
@@ -64,8 +64,8 @@ Read each file only at the moment it is needed.
 | `references/format.md` | at Step 1 before the first ledger row, and at Step 2 before the plan |
 | `references/languages.md` | at Step 3, your language's row only |
 | `references/craft.md` | only when a gate fails and the fix is not obvious, or two versions of a beat compete |
-| `references/agents.md` | only when the agent lacks a tool, has a small context window, runs without a shell, or the caller needs to configure an API endpoint for the audits |
-| `references/audits.md` | caller only |
+| `references/agents.md` | only when the agent lacks a tool, has a small context window, or runs without a shell |
+| `references/audits.md` | caller only: the brief for a short audit session in a fresh context after the script is written |
 | `evals/README.md`, `evals/evals.json`, `evals/trigger_queries.json` | when changing this skill: the scenarios, the assertions, the baseline and the pass conditions |
 | `scripts/grade_eval.py` | run it on a finished project to grade it against the assertions (`python3 <skill>/scripts/grade_eval.py PROJECT --transcript <transcript.jsonl>`); the caller's job, not the session's |
 
@@ -82,7 +82,7 @@ One word per thing. **Subject**: what the film is about, a person, company, ques
 
 ## Dependencies
 
-Python 3.9+ with the standard library only (`python3 --version`; nothing to install). A web search tool and a page reader for research; if the agent has none, the caller provides documents in `research/inbox/`. Optional: an OpenAI-compatible chat endpoint for the caller's two audits (`references/audits.md`), and any text-to-speech to confirm the narration rate.
+Python 3.9+ with the standard library only (`python3 --version`; nothing to install). A web search tool and a page reader for research; if the agent has none, the caller provides documents in `research/inbox/`. Optional: any text-to-speech, to confirm the narration rate.
 
 ## Runner
 

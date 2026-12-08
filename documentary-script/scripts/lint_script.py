@@ -123,6 +123,60 @@ def looks_factual(bs, lang, names=()):
     return bool(re.search(r"\d|[$€£¥]|\b(1[5-9]|20)\d\d\b", bs)) or (not is_cjk(lang) and len(set(proper)) >= 2)
 
 
+# ---------- numbers against the ledger (deterministic, FActScore-style: every figure a line states must be in the rows it cites) ----------
+
+SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "percent": 1.0, "%": 1.0, "per cent": 1.0}
+NUM_RE = re.compile(r"(\$|€|£)?\s?(\d[\d,]*(?:\.\d+)?)\s?(thousand|million|billion|percent|%|per cent)?", re.I)
+
+
+def parse_ledger(path):
+    """facts.md -> dict id -> row, mapped by the table header so column order or a missing `who` column still parses."""
+    rows, header = {}, None
+    if not path or not Path(path).exists():
+        return rows
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-+:?", c) for c in cells if c):
+            continue
+        if header is None:
+            header = [c.lower() for c in cells]
+            continue
+        r = {h: (cells[i] if i < len(cells) else "") for i, h in enumerate(header)}
+        if re.fullmatch(r"F\d+", r.get("id", "")):
+            rows[r["id"]] = r
+    return rows
+
+
+def numbers_in(text, with_dates=False):
+    """Numeric values in a text, scaled by trailing words: returns list of (raw, value). A ledger date like 1920-07-26
+    also yields its year, month and day so that a line may say 'July 26' or '1920'."""
+    out = []
+    for m in NUM_RE.finditer(text):
+        raw = m.group(2)
+        try:
+            v = float(raw.replace(",", ""))
+        except ValueError:
+            continue
+        scale = SCALE.get((m.group(3) or "").lower(), 1.0)
+        out.append((m.group(0).strip().strip(","), v * scale))
+    if with_dates:
+        for d in re.finditer(r"\b(1[5-9]\d\d|20\d\d)(?:-(\d{2}))?(?:-(\d{2}))?", text):
+            out.append((d.group(0), float(d.group(1))))
+            if d.group(2):
+                out.append((d.group(0), float(d.group(2))))
+            if d.group(3):
+                out.append((d.group(0), float(d.group(3))))
+    return out
+
+
+def covered(v, pool):
+    """A figure counts as covered when a ledger figure equals it, or lies within rounding distance (5 percent, 10 percent
+    when the line says 'about'), because scripts round ('about $1.7 million' for 1,765,000) and ledgers do not."""
+    return any(abs(v - p) <= (0.10 if v and abs(v - p) <= 0.10 * p else 0.05) * max(abs(p), 1.0) for p in pool)
+
+
 def parse(path):
     text = Path(path).read_text(encoding="utf-8")
     meta, body = {}, text
@@ -199,7 +253,8 @@ def main():
     max_words = a.max_sentence or prof["max_words"]
     target_min = float(meta.get("target_minutes") or 0)
     names = {n.strip().lower() for n in meta.get("names", "").split(",") if n.strip()}
-    fact_ids = set(re.findall(r"^\|\s*(F\d+)\s*\|", Path(a.facts).read_text(encoding="utf-8"), re.M)) if a.facts and Path(a.facts).exists() else None
+    ledger = parse_ledger(a.facts) if (a.facts and Path(a.facts).exists()) else {}
+    fact_ids = set(ledger) if ledger else None
 
     lines, issues = [], []
     def say(level, msg):
@@ -296,6 +351,20 @@ def main():
             say("WARN", f"{b['id']} has no VISUAL cue")
         if not any(t for _, t in sents) and n_tok:
             say("WARN", f"{b['id']} VO has no [Fxxx] tags")
+        if ledger and not a.plan:
+            pool_all = [v for r in ledger.values() for _, v in numbers_in(r.get("claim", "") + " " + r.get("note", ""), with_dates=True)]
+            for ln in b["vo_lines"]:
+                ids = re.findall(r"F\d+", ln)
+                pool = [v for fid in ids if fid in ledger for _, v in numbers_in(ledger[fid].get("claim", "") + " " + ledger[fid].get("note", "") + " " + ledger[fid].get("date", ""), with_dates=True)] or pool_all
+                for raw, v in numbers_in(bare(ln)):
+                    if v < 1000 and float(v).is_integer() and 1500 <= v <= 2100:
+                        ok = any(abs(v - p) < 0.5 for p in pool)  # a year: exact
+                    else:
+                        ok = covered(v, pool)
+                    if not ok and not covered(v, pool_all):
+                        say("WARN", f"{b['id']} figure not in the rows it cites: {raw!r} (tag the row that holds it, or fix the number)")
+                    elif not ok:
+                        say("INFO", f"{b['id']} figure {raw!r} is in the ledger but not in the rows this line cites; add that row's id to the line")
         untagged = [bare(s) for s, tg in sents if not tg and looks_factual(bare(s), lang, names)]
         if untagged:
             say("WARN", f"{b['id']} {len(untagged)} factual-looking sentence(s) on untagged lines, e.g.: {untagged[0][:80]}")

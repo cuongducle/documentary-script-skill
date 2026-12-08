@@ -2,7 +2,7 @@
 
 Contents: Step 0 read and brief, Step 1 research, Step 2 plan, Step 3 voice-over, Step 4 handoff, Step 5 fix, When something goes wrong.
 
-Settings: inherit the caller's model and thinking level. Budget for a 14-minute film: 24 research tool calls, about 18 turns in total, one draft, one lint pass, one fix pass, one confirming lint. Never run `tension_curve.py` or `fact_audit.py` inside the session (hundreds of API calls on the session's quota; they killed sessions). Run the lint; do not read the scripts' source.
+Settings: inherit the caller's model and thinking level. Budget for a 14-minute film: 24 research tool calls, about 18 turns in total, one draft, one lint pass, one fix pass, one confirming lint. Run the lint; do not read the scripts' source. Do not audit your own script inside this session: the audit is a separate short session in a fresh context (`references/audits.md`).
 
 **Batching rule.** One turn, many calls. Issue every independent read, search and write of a step together: four searches in one turn, three pages in one turn, the notes and ledger rows of the last batch in the same turn as the next batch of pages. Never poll, never wait, never re-read a file you wrote. Write each file once, then edit in place. A turn that carries more than three pages thinks for minutes and writes worse rows.
 
@@ -69,7 +69,7 @@ python3 <skill>/scripts/lint_script.py script.md --print-vo 2   # first beats, t
 
 ## Step 5: fix, only when the caller has findings (a short follow-up session)
 
-The caller reads `script.md` against `research/facts.md` and writes `audit/FINDINGS.md` (`number | beat | finding | suggested fix`). A follow-up session reads `script.md`, `research/facts.md` and that file, fixes in order of severity (wrong facts, then claims stronger than the ledger, then structure, then ear), lowers claims to what the source says or adds the hedge ("by his own account", "the story goes", "no one knows"), never adds a fact that is not in the ledger, runs the lint, and appends to `revision-log.md`. Done when every numbered finding is closed or declined with a reason. Never re-run the API audits.
+The caller reads `script.md` against `research/facts.md` and writes `audit/FINDINGS.md` (`number | beat | finding | suggested fix`). A follow-up session reads `script.md`, `research/facts.md` and that file, fixes in order of severity (wrong facts, then claims stronger than the ledger, then structure, then ear), lowers claims to what the source says or adds the hedge ("by his own account", "the story goes", "no one knows"), never adds a fact that is not in the ledger, runs the lint, and appends to `revision-log.md`. Done when every numbered finding is closed or declined with a reason. Do not re-audit.
 
 ## When something goes wrong
 
@@ -80,7 +80,7 @@ The caller reads `script.md` against `research/facts.md` and writes `audit/FINDI
 | A beat carries more than 8 numbers | research gathered more figures than the ear can hold | keep the 6 that carry the story, turn the rest into an image or drop them |
 | A stretch over 90 seconds has no question | the beat informs instead of opening a loop | add the specific question the viewer is waiting for, or shorten |
 | The research budget ran out before 10 sources | pages that render badly through the reader (Justia, JavaScript sites, old redirects) | switch to the source types listed in Step 1; take what the ledger has and say so in the handoff |
-| The session died on rate limits | an API audit ran inside the session | audits run after the session, by the caller, one at a time |
+| The session lost its way late in the run | too much in one context: research, plan, draft and self-review together | keep the audit in its own short session (`references/audits.md`); write each file once |
 | Quotes in the VO differ from `notes.md` | the quote was paraphrased from memory | copy the exact words; a paraphrase is written without quotation marks |
 | The film reads as a lecture | beats inform in chronology and never withhold | choose the discourse structure per act again (`references/genres.md`) and rewrite the withhold lines before the VO |
 | The agent cannot run Python | no shell | the caller runs the lint and pastes `audit/report.txt` back into the session |

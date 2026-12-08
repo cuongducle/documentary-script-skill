@@ -20,10 +20,6 @@ The skill is written for any coding agent that can read files, write files, run 
 - For a model that over-writes: the budget is 24 tool calls and about 18 turns; stop at done-when, not at exhaustion.
 - For a model that under-researches: the done-when list in `references/workflow.md` is the minimum; the lint's `--plan` refuses a plan whose fact ids are not in the ledger.
 
-## API endpoint for the optional audits
-
-`scripts/tension_curve.py` and `scripts/fact_audit.py` talk to any chat endpoint that speaks the OpenAI-compatible chat/completions format. Configure with environment variables, in this order of precedence: the flags `--base-url`, `--api-key-env`, `--model`; then `DS_API_BASE` (the full chat/completions URL), `DS_API_KEY`, `DS_MODEL`. `DS_EXTRA_BODY` is a JSON object merged into every request body, for vendor-specific switches such as turning reasoning on (`{"thinking": {"type": "enabled"}}`). Pick a reasoning-capable model for judging; without reasoning the judge marks absent facts as present. If no such endpoint exists, skip the audits: they are optional, the lint and the expert are the gates.
-
 ## Non-interactive runs
 
 The skill expects a non-interactive session started in an empty project directory with `TASK.md` as the prompt (fill `assets/TASK.template.md`). The caller cannot answer questions during the run, so the task file carries the intake answers and the session records any remaining assumption in `brief.md`. In an interactive session the intake asks at most 3 questions, each with a default.

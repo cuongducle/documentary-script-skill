@@ -10,6 +10,6 @@ This task file answers the intake questions; do not ask for confirmation, record
 
 Rules:
 - Read SKILL.md, references/workflow.md and references/format.md first, then your genre's row in references/genres.md and only the row for the language in references/languages.md. Follow the workflow steps in order: brief.md, research/ (sources.md, facts.md, notes.md, timeline.md, open-questions.md), the plan in script.md, `lint_script.py --plan`, the voice-over in three chunks, the full lint, one fix pass, handoff.md and revision-log.md.
-- Budget: 24 research tool calls, about 18 turns, one turn many calls. Do not run tension_curve.py or fact_audit.py. Do not read any script's source.
+- Budget: 24 research tool calls, about 18 turns, one turn many calls. Do not audit your own script inside this session. Do not read any script's source.
 - Research from primary and secondary sources; at least 10 sources with URLs or shelf marks; Wikipedia only as a map. Do not read or search for existing transcripts, documentary scripts or video essays about the subject; write from sources, not from other narrations. <Do not read any other folder under script-lab.>
 - When done, print a summary of 8 lines: files, beats, estimated minutes, lint result, accepted WARNs, and the three things an expert should check first.

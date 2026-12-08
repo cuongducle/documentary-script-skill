@@ -4,7 +4,7 @@ An Agent Skill that researches, plans, writes and fact-checks a narrated documen
 
 ## What it does
 
-One non-interactive session, about 18 model turns: a brief with a bounded intake (at most 3 questions, each with a default), research into a graded ledger with sources (primary records first), a plan written as the script's frontmatter and beat metadata (genre, drive, discourse structure, declared valence with two or more reversals, payoffs with the beat that reveals each), the voice-over in three chunks, a free local lint, and a handoff for TTS and the expert reviewer. Every factual line carries a `[Fxxx]` tag that must exist in the ledger. The lint is the only gate inside the session; two optional API audits (payoff audit, fact audit) are for the caller to run afterwards.
+One non-interactive session, about 18 model turns: a brief with a bounded intake (at most 3 questions, each with a default), research into a graded ledger with sources (primary records first), a plan written as the script's frontmatter and beat metadata (genre, drive, discourse structure, declared valence with two or more reversals, payoffs with the beat that reveals each), the voice-over in three chunks, a free local lint, and a handoff for TTS and the expert reviewer. Every factual line carries a `[Fxxx]` tag that must exist in the ledger. The lint is the only gate inside the session; an optional audit session in a fresh context (payoffs against the plan, claims against the ledger) reviews the script before the expert.
 
 ## Install
 
@@ -15,7 +15,7 @@ cp -r documentary-script-skill/documentary-script <your agent's skills directory
 
 Or install the packaged file `dist/documentary-script.skill` (a zip with the skill folder).
 
-Requirements: Python 3.9+ standard library only for the scripts. Research needs a web search tool and a page reader; without them, put the caller's documents in `research/inbox/`. The optional audits need any chat endpoint that speaks the OpenAI-compatible chat/completions format (`DS_API_BASE`, `DS_API_KEY`, `DS_MODEL`; `DS_EXTRA_BODY` for vendor switches such as enabling reasoning).
+Requirements: Python 3.9+ standard library only for the scripts. Research needs a web search tool and a page reader; without them, put the caller's documents in `research/inbox/`. No model API keys: the audits run as a session of the same agent, not as scripts calling an endpoint.
 
 ## Run
 
@@ -33,7 +33,7 @@ documentary-script/
 ├── SKILL.md                 one page: intake, workflow, session checklist, commands, resources, terms
 ├── references/              workflow, formats, genres (8), agents and endpoints, languages, craft (the why), audits
 ├── assets/                  TASK, brief, notes and script templates
-├── scripts/                 lint_script.py, grade_eval.py, tension_curve.py, fact_audit.py
+├── scripts/                 lint_script.py (local gate: structure, ear, tags, figures against the ledger), grade_eval.py
 └── evals/                   evals.json (4 scenarios, 15 assertions), trigger_queries.json, method and pass conditions
 ```
 

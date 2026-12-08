@@ -120,7 +120,7 @@ Parser rules: beat headers `## Bnn | title | start-end`; metadata lines are `low
 
 ## `audit/`
 
-`report.txt` and `lint.json` from the lint; `FINDINGS.md` written by the caller (`number | beat | finding | suggested fix`); optional `payoff.json` and `facts.json` from the API audits (`references/audits.md`).
+`report.txt` and `lint.json` from the lint; `FINDINGS.md` written by the caller (`number | beat | finding | suggested fix`); (`references/audits.md`).
 
 ## `revision-log.md`
 
