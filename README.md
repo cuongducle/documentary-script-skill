@@ -37,10 +37,6 @@ documentary-script/
 └── evals/                   evals.json (4 scenarios, 15 assertions), trigger_queries.json, method and pass conditions
 ```
 
-## How it was built
-
-Four runs on one topic (Ponzi, 1920) measured against a 4.6M-view reference documentary, then a comparison with Anthropic's public exemplar skills and five revision rounds: structure and description, evals in the skill-creator format with an automatic grader, a trigger test that raised the description from 14 to 18 of 20 correct, a concision pass, and validation with the reference validator and packager. Run logs are kept outside the skill; `documentary-script/evals/README.md` explains the method and the pass conditions.
-
 ## License
 
 MIT. The skill never invents quotes, motives or feelings; what it cannot source it hedges or cuts.
