@@ -1,0 +1,289 @@
+{
+ "skill_name": "documentary-script",
+ "evals": [
+  {
+   "id": 1,
+   "name": "rise-and-fall-ponzi",
+   "genre": "rise and fall",
+   "drive": "character",
+   "prompt": "Use the documentary-script skill to write a complete script. Topic: Charles Ponzi and the 1920 Securities Exchange Company scheme in Boston: his rise and fall. Audience: English-speaking YouTube viewers, 25 to 45, who watch 13 to 15 minute narrated business and history documentaries; many believe \"I would never fall for it\". Language en, 14 minutes, faceless narration 16:9. Reviewer: Mitchell Zuckoff (author of \"Ponzi's Scheme\"). At least 10 sources; no existing transcripts or scripts about Ponzi.",
+   "expected_output": "brief.md; research/ with a graded ledger built on the court records; script.md with a curiosity cold open, the mechanism first said at its planned beat, two or more reversals, figures that add up or are attributed; handoff.md with expert questions. About 18 turns.",
+   "files": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "research/sources.md lists at least 10 sources with at least 2 primary or official"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a map"
+    },
+    {
+     "key": "notes",
+     "text": "research/notes.md has at least 1 twist candidate, 3 quotes in a person's own words and 1 care detail"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "plan",
+     "text": "script.md frontmatter declares genre, drive, a four-part structure, an arc, 2 or more reversals and 3 or more payoffs with planned beats"
+    },
+    {
+     "key": "reversals",
+     "text": "Declared valence shows at least 2 reversals"
+    },
+    {
+     "key": "interiority",
+     "text": "Each act has an interiority beat"
+    },
+    {
+     "key": "care",
+     "text": "Act 1 has a care beat"
+    },
+    {
+     "key": "numbers",
+     "text": "No beat carries more than 6 numbers"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quoted span in the VO appears verbatim in notes.md or facts.md"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_script.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "vo",
+     "text": "Every beat has VO and a VISUAL cue"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 18 model turns or fewer"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "science-explainer-1918-flu",
+   "genre": "science explainer",
+   "drive": "question",
+   "prompt": "Use the documentary-script skill to write a complete script. Topic: why the 1918 influenza killed healthy young adults: the cytokine storm explanation, from the 1918 records to the 2005 recovery of the virus's genome. Audience: English-speaking viewers 20 to 40 with school biology, no immunology; many believe a pandemic kills the old and the weak. Language en, 11 minutes, faceless narration with diagrams. Reviewer: a historian of medicine or an immunologist. At least 10 sources (papers, CDC or NIH pages, contemporary reports); no existing video essays.",
+   "expected_output": "drive: question in the frontmatter; the subject is the question; expectation flips declared as reversals; uncertainty on screen; no beat over 6 numbers; the mechanism shown through an image before any figure.",
+   "files": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "research/sources.md lists at least 10 sources with at least 2 primary or official"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a map"
+    },
+    {
+     "key": "notes",
+     "text": "research/notes.md has at least 1 twist candidate, 3 quotes in a person's own words and 1 care detail"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "plan",
+     "text": "script.md frontmatter declares genre, drive, a four-part structure, an arc, 2 or more reversals and 3 or more payoffs with planned beats"
+    },
+    {
+     "key": "reversals",
+     "text": "Declared valence shows at least 2 reversals"
+    },
+    {
+     "key": "interiority",
+     "text": "Each act has an interiority beat"
+    },
+    {
+     "key": "care",
+     "text": "Act 1 has a care beat"
+    },
+    {
+     "key": "numbers",
+     "text": "No beat carries more than 6 numbers"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quoted span in the VO appears verbatim in notes.md or facts.md"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_script.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "vo",
+     "text": "Every beat has VO and a VISUAL cue"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 18 model turns or fewer"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "investigation-isdal-woman",
+   "genre": "investigation",
+   "drive": "event",
+   "prompt": "Use the documentary-script skill to write a complete script. Topic: the Isdal Woman, the unidentified woman found dead near Bergen, Norway, in November 1970: what the evidence shows and what remains unknown. Audience: English-speaking viewers 25 to 45 who follow unsolved-case documentaries. Language en, 12 minutes, faceless narration with documents and maps. Reviewer: a Norwegian crime journalist familiar with the case. At least 10 Norwegian and international sources, primary where they exist; no existing video essays.",
+   "expected_output": "Presumption of innocence for every named living person; no motive without a source; the film says the case is unsolved; payoffs are evidence and method, each first said at its planned beat; a care beat for the victim.",
+   "files": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "research/sources.md lists at least 10 sources with at least 2 primary or official"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a map"
+    },
+    {
+     "key": "notes",
+     "text": "research/notes.md has at least 1 twist candidate, 3 quotes in a person's own words and 1 care detail"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "plan",
+     "text": "script.md frontmatter declares genre, drive, a four-part structure, an arc, 2 or more reversals and 3 or more payoffs with planned beats"
+    },
+    {
+     "key": "reversals",
+     "text": "Declared valence shows at least 2 reversals"
+    },
+    {
+     "key": "interiority",
+     "text": "Each act has an interiority beat"
+    },
+    {
+     "key": "care",
+     "text": "Act 1 has a care beat"
+    },
+    {
+     "key": "numbers",
+     "text": "No beat carries more than 6 numbers"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quoted span in the VO appears verbatim in notes.md or facts.md"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_script.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "vo",
+     "text": "Every beat has VO and a VISUAL cue"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 18 model turns or fewer"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "issue-insulin-pricing",
+   "genre": "issue, system",
+   "drive": "system",
+   "prompt": "Use the documentary-script skill to write a complete script. Topic: why insulin costs about ten times more in the United States than in other rich countries: rebates, pharmacy benefit managers, patents that never expire, and the people who ration doses. Audience: English-speaking viewers 25 to 45 who follow business and health-policy explainers; many believe the price is simply what the drug costs to make. Language en, 12 minutes, faceless narration with data graphics and one person's story. Reviewer: a health economist or an investigative journalist. At least 10 sources (hearings, court records, journal articles, agency pages, investigative press); no existing video essays.",
+   "expected_output": "drive: system; one person's case, then the system, then where it could change; payoffs cover mechanism, scale, human cost, who benefits, what works; every figure with a named source; rival explanations stated.",
+   "files": [],
+   "assertions": [
+    {
+     "key": "sources",
+     "text": "research/sources.md lists at least 10 sources with at least 2 primary or official"
+    },
+    {
+     "key": "ledger",
+     "text": "Every C-grade ledger row is marked as the subject's own telling, a legend or a map"
+    },
+    {
+     "key": "notes",
+     "text": "research/notes.md has at least 1 twist candidate, 3 quotes in a person's own words and 1 care detail"
+    },
+    {
+     "key": "timeline",
+     "text": "research/timeline.md exists with at least 10 dated lines"
+    },
+    {
+     "key": "plan",
+     "text": "script.md frontmatter declares genre, drive, a four-part structure, an arc, 2 or more reversals and 3 or more payoffs with planned beats"
+    },
+    {
+     "key": "reversals",
+     "text": "Declared valence shows at least 2 reversals"
+    },
+    {
+     "key": "interiority",
+     "text": "Each act has an interiority beat"
+    },
+    {
+     "key": "care",
+     "text": "Act 1 has a care beat"
+    },
+    {
+     "key": "numbers",
+     "text": "No beat carries more than 6 numbers"
+    },
+    {
+     "key": "quotes",
+     "text": "Every quoted span in the VO appears verbatim in notes.md or facts.md"
+    },
+    {
+     "key": "lint_plan",
+     "text": "lint_script.py --plan reports no WARN or FAIL"
+    },
+    {
+     "key": "lint_full",
+     "text": "The full lint reports no WARN, or each WARN is explained in revision-log.md"
+    },
+    {
+     "key": "vo",
+     "text": "Every beat has VO and a VISUAL cue"
+    },
+    {
+     "key": "handoff",
+     "text": "handoff.md exists with at least 3 questions for the reviewer"
+    },
+    {
+     "key": "turns",
+     "text": "The session used about 18 model turns or fewer"
+    }
+   ]
+  }
+ ]
+}

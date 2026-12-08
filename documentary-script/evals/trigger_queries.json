@@ -1,0 +1,82 @@
+[
+ {
+  "query": "ok i've got this 3000-word article about the collapse of wirecard and i want to turn it into a ~12 minute youtube video, can you write me the narration? faceless, with a hook in the first 20 seconds",
+  "should_trigger": true
+ },
+ {
+  "query": "write me a documentary script about how the transatlantic cable was laid. i want it to feel like a johnny harris video, around 15 min, with sources",
+  "should_trigger": true
+ },
+ {
+  "query": "i need a voiceover script for a video essay on why shopping malls died in america. i have a folder of sources already",
+  "should_trigger": true
+ },
+ {
+  "query": "can you fact check this narration i wrote about the sowueto uprising? i keep getting told some of the numbers are wrong",
+  "should_trigger": true
+ },
+ {
+  "query": "I'm a history teacher. Turn this paper on the Antonine Plague into a 10 minute video script for my students, nothing too graphic",
+  "should_trigger": true
+ },
+ {
+  "query": "hook + narration for a 8 minute youtube documentary about the woman who invented the dishwasher, with a list of sources at the end",
+  "should_trigger": true
+ },
+ {
+  "query": "we're doing a faceless channel on corporate scandals. write episode 3: boeing 737 max. 14 min, serious tone, cite everything",
+  "should_trigger": true
+ },
+ {
+  "query": "Schreib mir ein Doku-Skript auf Deutsch über den Aufstieg und Fall von Schlecker, 10 Minuten, mit Quellen",
+  "should_trigger": true
+ },
+ {
+  "query": "pls write a script for a 60 second youtube SHORT about ponzi schemes, punchy, 3 hooks",
+  "should_trigger": false
+ },
+ {
+  "query": "i filmed a 40 minute interview for my documentary, can you cut it down and make an edit decision list in premiere",
+  "should_trigger": false
+ },
+ {
+  "query": "write a short thriller screenplay, 12 pages, two characters, one location",
+  "should_trigger": false
+ },
+ {
+  "query": "give me 10 video ideas for my true crime channel next month",
+  "should_trigger": false
+ },
+ {
+  "query": "make a storyboard and shot list for my product launch video, 45 seconds",
+  "should_trigger": false
+ },
+ {
+  "query": "how do i set up my camera and lighting for a talking head youtube video about personal finance",
+  "should_trigger": false
+ },
+ {
+  "query": "write lyrics for a song about the gold rush",
+  "should_trigger": false
+ },
+ {
+  "query": "translate my english youtube script into spanish, keep the timestamps",
+  "should_trigger": false
+ },
+ {
+  "query": "write a linkedin post about the enron collapse",
+  "should_trigger": false
+ },
+ {
+  "query": "help me write the intro paragraph for my video where i talk to the camera about my morning routine",
+  "should_trigger": false
+ },
+ {
+  "query": "i want a narration for a 20-minute audio-only podcast episode about the silk road, no visuals",
+  "should_trigger": true
+ },
+ {
+  "query": "fix the grammar in my narration script and make it sound more exciting",
+  "should_trigger": true
+ }
+]
